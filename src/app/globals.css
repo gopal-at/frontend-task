@@ -1,26 +1,115 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ──────────────────────────────────────────────
+   Design System — Tailwind v4 Theme
+   Breakpoints: sm:640, md:768, lg:1024, xl:1280
+   ────────────────────────────────────────────── */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* ── Breakpoints ── */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+
+  /* ── Brand Colors (from Figma) ── */
+  --color-primary: #53B175;
+  --color-primary-dark: #489E67;
+  --color-primary-light: #AEECBE;
+
+  /* ── Neutrals ── */
+  --color-dark: #181725;
+  --color-gray-dark: #4C4F4D;
+  --color-gray: #7C7C7C;
+  --color-gray-light: #B1B1B1;
+  --color-gray-lighter: #E2E2E2;
+  --color-gray-lightest: #F2F3F2;
+  --color-white: #FFFFFF;
+
+  /* ── Category Pastels ── */
+  --color-category-green: #EEF7F1;
+  --color-category-orange: #FEF6ED;
+  --color-category-red: #FDE8E4;
+  --color-category-purple: #F4EBF7;
+  --color-category-yellow: #FFF8E5;
+  --color-category-blue: #EDF7FC;
+
+  /* ── Category Borders ── */
+  --color-category-green-border: #53B175;
+  --color-category-orange-border: #F8A44C;
+  --color-category-red-border: #F7A593;
+  --color-category-purple-border: #D3B0E0;
+  --color-category-yellow-border: #FDE598;
+  --color-category-blue-border: #B7DFF5;
+
+  /* ── Status ── */
+  --color-error: #DF1525;
+  --color-success: #53B175;
+  --color-warning: #F8A44C;
+
+  /* ── Typography ── */
+  --font-sans: var(--font-inter), "Gilroy", "Inter", system-ui, -apple-system, sans-serif;
+
+  /* ── Radius ── */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Base Styles ── */
+:root {
+  --background: #FFFFFF;
+  --foreground: #181725;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar Styling ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-gray-lightest);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-gray-light);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gray);
+}
+
+/* ── Utility: hide scrollbar (for horizontal scroll sections) ── */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Keyframe: checkmark draw (order success) ── */
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ── Keyframe: error shake (order failure) ── */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 50%, 90% { transform: translateX(-4px); }
+  30%, 70% { transform: translateX(4px); }
 }
